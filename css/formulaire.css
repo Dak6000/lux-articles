@@ -1,0 +1,273 @@
+body {
+    background-image: url('./images/sacs-togolais-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay sombre pour mieux lire le formulaire */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(139, 69, 19, 0.7);
+    z-index: -1;
+}
+
+form {
+    background: rgba(255, 248, 220, 0.95);
+    padding: 40px 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    margin: 20px;
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+form h2 {
+    text-align: center;
+    color: #8B4513;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5D4037;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    border: 2px solid #D2691E;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #FFD700;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #D2691E, #FFD700);
+    color: #8B4513;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Section code admin */
+.admin-code-section {
+    background: linear-gradient(135deg, #FFF8DC, #FFEBCD);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #FFD700;
+    margin: 20px 0;
+    border: 2px solid #D2691E;
+}
+
+.admin-code-section h3 {
+    margin-top: 0;
+    color: #8B4513;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-code-section h3::before {
+    content: "👑";
+    font-size: 18px;
+}
+
+.info-text {
+    font-size: 12px;
+    color: #8B4513;
+    margin-top: 5px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* Messages d'alerte */
+.error {
+    background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+    color: #DC143C;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #DC143C;
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.success {
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    color: #228B22;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #228B22;
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Liens */
+p {
+    text-align: center;
+    margin-top: 25px;
+    color: #5D4037;
+}
+
+a {
+    color: #8B4513;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #D2691E;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    form {
+        margin: 10px;
+        padding: 30px 20px;
+    }
+    
+    form h2 {
+        font-size: 24px;
+    }
+    
+    input, textarea, select {
+        padding: 10px 12px;
+    }
+    
+    button {
+        padding: 12px;
+    }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Style pour les champs obligatoires */
+input:required, textarea:required {
+    border-left: 3px solid #FFD700;
+}
+
+/* Placeholder stylisé */
+::placeholder {
+    color: #A0522D;
+    opacity: 0.7;
+}
+
+/* Style pour les selects */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B4513' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    padding-right: 45px;
+}
+
+/* Style spécifique pour la page de connexion */
+.form-login {
+    border-top: 5px solid #FFD700;
+}
+
+/* Style spécifique pour la page d'inscription */
+.form-register {
+    border-top: 5px solid #228B22;
+}
+
+/* Amélioration visuelle pour les groupes de formulaire */
+.form-group:focus-within label {
+    color: #FFD700;
+}
+
+/* Style pour les champs valides */
+input:valid:not(:placeholder-shown) {
+    border-color: #228B22;
+    background: rgba(34, 139, 34, 0.05);
+}
+
+/* Style pour les champs invalides */
+input:invalid:not(:placeholder-shown) {
+    border-color: #DC143C;
+    background: rgba(220, 20, 60, 0.05);
+}
